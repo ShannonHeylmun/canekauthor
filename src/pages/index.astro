@@ -85,13 +85,12 @@ const steps = [
     <!-- How it works -->
     <section aria-labelledby="steps-heading" class="mt-20">
       <h2 id="steps-heading" class="sr-only">Three ways in</h2>
-      <ol class="grid gap-8 sm:grid-cols-3 lg:gap-8">
+      <ul class="grid gap-8 sm:grid-cols-3 lg:gap-8">
         {
-          steps.map((s, i) => (
+          steps.map((s) => (
             <li>
               <a href={url(s.href)} class="group block">
                 <p class="text-[0.9375rem] font-bold tracking-[0.08em] text-ink uppercase">
-                  <span class="tabular mr-2">{String(i + 1).padStart(2, '0')}</span>
                   <span class="underline-offset-4 decoration-[1.5px] group-hover:underline">{s.title}</span>
                 </p>
                 <p class="mt-3 text-muted">{s.text}</p>
@@ -99,7 +98,7 @@ const steps = [
             </li>
           ))
         }
-      </ol>
+      </ul>
     </section>
 
     <!-- Sketch band -->
