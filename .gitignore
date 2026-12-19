@@ -36,3 +36,6 @@ pnpm-debug.log*
 .github/copilot-instructions.md
 .opencode/AGENTS.md
 /AGENTS.md
+
+# Editor settings
+.vscode/
