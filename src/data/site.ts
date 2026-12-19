@@ -19,6 +19,14 @@ export const nav = [
   { label: 'Newsletter', href: '/#newsletter' },
 ];
 
+// Free edition files. Leave `href` empty until the asset exists: the button
+// renders disabled with a "coming soon" tooltip. Set it (e.g. '/files/discovering-wonder.pdf'
+// with the file in public/files/) to turn it into a live download.
+export const downloads: { format: string; detail: string; href: string }[] = [
+  { format: 'PDF', detail: 'Print layout, any device', href: '' },
+  { format: 'EPUB', detail: 'Reflowable, for e-readers', href: '' },
+];
+
 export const editions = [
   { label: 'Free digital', price: '$0', lines: ['EPUB + PDF', 'Share verbatim'] },
   { label: 'Paperback', price: '$24.99', lines: ['Signed $34.99', 'Direct + retail'] },
