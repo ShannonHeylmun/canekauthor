@@ -8,7 +8,7 @@ import sketch from '../assets/sketch-huamachuco.png';
 
 const steps = [
   { title: 'Read free', text: 'Download, no email gate.', href: '/read' },
-  { title: 'Buy signed', text: 'Supporter print, signed direct.', href: '/read#signed' },
+  { title: 'Buy signed', text: 'Supporter print, signed direct.', href: '/buy' },
   { title: 'Share it', text: 'Forward to one reader.', href: '/license' },
 ];
 ---
@@ -45,7 +45,7 @@ const steps = [
 
         <div class="mt-9 flex flex-wrap gap-4">
           <a href={url('/read')} class="btn btn-solid flex-1 sm:flex-none sm:min-w-[13rem]">Read free</a>
-          <a href={url('/read#signed')} class="btn btn-outline flex-1 sm:flex-none sm:min-w-[13rem]">Buy signed</a>
+          <a href={url('/buy')} class="btn btn-outline flex-1 sm:flex-none sm:min-w-[13rem]">Buy signed</a>
         </div>
         <p class="mt-5 text-sm text-muted">
           {['EPUB + PDF', 'Ungated', site.license].join(' · ')}

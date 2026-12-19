@@ -13,7 +13,7 @@ const {
   description = `${site.title} by ${site.author}. ${site.genre}. Read it free, or buy a signed copy.`,
 } = Astro.props;
 
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
 const year = new Date().getFullYear();
 ---
 

@@ -12,7 +12,7 @@ export const site = {
 
 export const nav = [
   { label: 'Read Free', href: '/read' },
-  { label: 'Buy', href: '/read#signed' },
+  { label: 'Buy', href: '/buy' },
   { label: 'License', href: '/license' },
   { label: 'Ledger', href: '/ledger' },
   { label: 'About', href: '/about' },
