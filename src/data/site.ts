@@ -27,10 +27,35 @@ export const downloads: { format: string; detail: string; href: string }[] = [
   { format: 'EPUB', detail: 'Reflowable, for e-readers', href: '' },
 ];
 
+// Print editions. Leave an `href` empty until that checkout exists: the button
+// renders disabled with a "coming soon" tooltip. `signedHref` is the direct
+// (signed) order; `href` is the unsigned copy.
+export const printEditions = [
+  {
+    format: 'Paperback',
+    price: '$24.99',
+    signedPrice: '$34.99',
+    detail: 'Direct + retail',
+    href: '',
+    signedHref: '',
+  },
+  {
+    format: 'Hardcover',
+    price: '$39.99',
+    signedPrice: '$49.99',
+    detail: 'Gift edition',
+    href: '',
+    signedHref: '',
+  },
+];
+
 export const editions = [
   { label: 'Free digital', price: '$0', lines: ['EPUB + PDF', 'Share verbatim'] },
-  { label: 'Paperback', price: '$24.99', lines: ['Signed $34.99', 'Direct + retail'] },
-  { label: 'Hardcover', price: '$39.99', lines: ['Signed $49.99', 'Gift edition'] },
+  ...printEditions.map((e) => ({
+    label: e.format,
+    price: e.price,
+    lines: [`Signed ${e.signedPrice}`, e.detail],
+  })),
 ];
 
 export const pledge =
