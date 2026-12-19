@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import { editions, pledge, site } from '../data/site';
+import { url } from '../lib/url';
 import cover from '../assets/cover.jpg';
 import sketch from '../assets/sketch-huamachuco.png';
 
@@ -43,8 +44,8 @@ const steps = [
         <p class="mt-5 text-[1.0625rem] text-muted">[Book summary — your words]</p>
 
         <div class="mt-9 flex flex-wrap gap-4">
-          <a href="/read" class="btn btn-solid flex-1 sm:flex-none sm:min-w-[13rem]">Read free</a>
-          <a href="/read#signed" class="btn btn-outline flex-1 sm:flex-none sm:min-w-[13rem]">Buy signed</a>
+          <a href={url('/read')} class="btn btn-solid flex-1 sm:flex-none sm:min-w-[13rem]">Read free</a>
+          <a href={url('/read#signed')} class="btn btn-outline flex-1 sm:flex-none sm:min-w-[13rem]">Buy signed</a>
         </div>
         <p class="mt-5 text-sm text-muted">
           {['EPUB + PDF', 'Ungated', site.license].join(' · ')}
@@ -88,7 +89,7 @@ const steps = [
         {
           steps.map((s, i) => (
             <li>
-              <a href={s.href} class="group block">
+              <a href={url(s.href)} class="group block">
                 <p class="text-[0.9375rem] font-bold tracking-[0.08em] text-ink uppercase">
                   <span class="tabular mr-2">{String(i + 1).padStart(2, '0')}</span>
                   <span class="underline-offset-4 decoration-[1.5px] group-hover:underline">{s.title}</span>

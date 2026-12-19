@@ -41,3 +41,16 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Deploying
+
+The site deploys to GitHub Pages at https://shannonheylmun.github.io/canekauthor/ through `.github/workflows/deploy.yml`, on every push to `main` (or manually from the Actions tab).
+
+One-time setup:
+
+- Pages on a private repository requires a paid GitHub plan (Pro, Team, or Enterprise). The published site is public either way.
+- In the repository, open Settings → Pages and set Source to **GitHub Actions**.
+
+Internal links must go through `url()` from `src/lib/url.ts` so they pick up the `base` path (`/canekauthor`). Plain `href="/read"` breaks on Pages. The dev server serves at `http://localhost:4321/canekauthor/`.
+
+To switch to a custom domain: set `site` to the domain in `astro.config.mjs`, remove `base`, add `public/CNAME` containing the bare domain, and configure DNS per GitHub's custom domain docs.

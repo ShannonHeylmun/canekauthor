@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { nav, site } from '../data/site';
+import { url } from '../lib/url';
 
 interface Props {
   title?: string;
@@ -21,8 +22,8 @@ const year = new Date().getFullYear();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="icon" href={url('/favicon.ico')} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -39,17 +40,18 @@ const year = new Date().getFullYear();
         <div
           class="grid gap-4 border-b border-line py-5 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:items-center md:gap-16"
         >
-          <a href="/" class="justify-self-start text-[1.0625rem] font-bold tracking-[0.12em] uppercase">{site.author}</a>
+          <a href={url('/')} class="justify-self-start text-[1.0625rem] font-bold tracking-[0.12em] uppercase">{site.author}</a>
           <nav aria-label="Main">
             <ul class="grid grid-cols-3 gap-x-4 gap-y-2 text-[0.9375rem] sm:flex sm:flex-wrap sm:gap-x-6">
               {
                 nav.map((item) => {
-                  const current = item.href === path;
+                  const href = url(item.href);
+                  const current = href === path;
                   const lead = item.label === 'Read Free';
                   return (
                     <li>
                       <a
-                        href={item.href}
+                        href={href}
                         aria-current={current ? 'page' : undefined}
                         class:list={[
                           'underline-offset-[6px] decoration-[1.5px] hover:underline',
