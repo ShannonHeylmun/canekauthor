@@ -35,3 +35,4 @@ pnpm-debug.log*
 .windsurf/rules/caveman.md
 .github/copilot-instructions.md
 .opencode/AGENTS.md
+/AGENTS.md
