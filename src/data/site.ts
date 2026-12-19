@@ -62,3 +62,14 @@ export const editions = [
 
 export const pledge =
   'No personal profit beyond per-copy print, shipping, and fees — at least the first year. 100% beyond per-copy costs through GlobalGiving to children’s literacy in rural Peru.';
+
+// Charity ledger, one entry per quarter, newest first. Leave empty until the
+// first quarter closes: the table shows placeholder rows. `receiptHref` links
+// the GlobalGiving receipt (e.g. '/files/receipts/2027-q1.pdf' in public/files/).
+export const ledger: {
+  quarter: string;
+  copies: string;
+  perCopyCosts: string;
+  donated: string;
+  receiptHref: string;
+}[] = [];
