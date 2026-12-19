@@ -6,6 +6,8 @@ export const site = {
   genre: 'Archaeological adventure',
   values: 'Hope, integrity, values.',
   license: 'CC BY-NC-ND',
+  licenseName: 'Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International',
+  licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en',
   // TODO: set to the newsletter provider's subscribe endpoint (Buttondown or Kit).
   newsletterAction: '',
 };

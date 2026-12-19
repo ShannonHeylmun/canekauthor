@@ -1,5 +1,147 @@
 ---
-import ComingSoon from '../components/ComingSoon.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+
+const freedoms = [
+  { title: 'Share', text: 'Copy and redistribute the book in any medium or format.' },
+];
+
+const conditions = [
+  {
+    title: 'Attribution',
+    text: 'Credit the author, link to the license, and say if you made changes. Don’t suggest the author endorses you or your use.',
+  },
+  {
+    title: 'NonCommercial',
+    text: 'Don’t use the book for commercial purposes. No selling copies, and no using it mainly for commercial advantage or payment.',
+  },
+  {
+    title: 'NoDerivatives',
+    text: 'If you remix, transform, or build on the book, you may not distribute the modified version. That includes translations and abridgements.',
+  },
+  {
+    title: 'No added restrictions',
+    text: 'Don’t apply legal terms or technical measures, such as DRM, that stop others doing what the license permits.',
+  },
+];
+
+const examples = [
+  { ok: true, text: 'Email the PDF or EPUB to a friend.' },
+  { ok: true, text: 'Post the unmodified files on a free website or blog.' },
+  { ok: true, text: 'Print copies for a book club, given away at no charge.' },
+  { ok: false, text: 'Sell copies, or bundle the book with something you sell.' },
+  { ok: false, text: 'Publish a translation, abridgement, or adaptation.' },
+  { ok: false, text: 'Distribute the files behind DRM or a paywall.' },
+];
+
+const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hover:text-rust';
 ---
 
-<ComingSoon heading="License" />
+<Layout
+  title={`License — ${site.author}`}
+  description={`${site.title} is licensed ${site.license} 4.0. Share it freely, unmodified, for non-commercial use.`}
+>
+  <div class="mx-auto max-w-6xl px-6 lg:px-10">
+    <section
+      aria-labelledby="page-heading"
+      class="grid gap-6 pt-16 sm:pt-20 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16 lg:pt-24"
+    >
+      <p class="label text-rust md:pt-4">{site.license} 4.0</p>
+      <div class="max-w-[36rem]">
+        <h1
+          id="page-heading"
+          class="font-serif text-[clamp(2.5rem,5vw,3.5rem)] leading-[1.05] font-bold tracking-[-0.015em]"
+        >
+          Share it freely
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-muted">
+          {site.title} is licensed under the {site.licenseName} license. Pass it on to anyone, as long as it stays
+          free, credited, and unchanged.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <a
+            href={site.licenseUrl}
+            rel="license noopener"
+            target="_blank"
+            class="btn btn-solid flex-1 sm:flex-none sm:min-w-[13rem]"
+          >
+            Read the legal code<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href={url('/read')} class="btn btn-outline flex-1 sm:flex-none sm:min-w-[13rem]">Read free</a>
+        </div>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="summary-heading"
+      class="mt-20 grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
+    >
+      <h2 id="summary-heading" class="font-serif text-[2.25rem] leading-tight font-bold">In plain terms</h2>
+      <div class="max-w-[60ch]">
+        <h3 class="text-[0.9375rem] font-bold tracking-[0.08em] uppercase">You may</h3>
+        <dl class="mt-4 space-y-4">
+          {
+            freedoms.map((f) => (
+              <div>
+                <dt class="font-bold">{f.title}</dt>
+                <dd class="mt-1 leading-relaxed text-muted">{f.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <h3 class="mt-10 text-[0.9375rem] font-bold tracking-[0.08em] uppercase">On these terms</h3>
+        <dl class="mt-4 space-y-4">
+          {
+            conditions.map((c) => (
+              <div>
+                <dt class="font-bold">{c.title}</dt>
+                <dd class="mt-1 leading-relaxed text-muted">{c.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="examples-heading"
+      class="mt-14 grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
+    >
+      <h2 id="examples-heading" class="font-serif text-[2.25rem] leading-tight font-bold">For example</h2>
+      <ul class="max-w-[60ch] divide-y divide-line">
+        {
+          examples.map((e) => (
+            <li class="flex gap-4 py-3 leading-relaxed first:pt-0">
+              <span class={`w-10 shrink-0 text-sm font-bold uppercase ${e.ok ? 'text-ink' : 'text-muted'}`}>
+                {e.ok ? 'Yes' : 'No'}
+              </span>
+              <span class={e.ok ? 'text-ink' : 'text-muted'}>{e.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section
+      aria-labelledby="credit-heading"
+      class="mt-14 grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
+    >
+      <h2 id="credit-heading" class="font-serif text-[2.25rem] leading-tight font-bold">How to credit</h2>
+      <div class="max-w-[60ch]">
+        <p class="text-lg leading-relaxed text-muted">When you share the book, include a line like this:</p>
+        <p class="mt-4 rounded-md border border-line bg-panel px-6 py-5 leading-relaxed">
+          <i>{site.title}</i> by {site.author}, licensed under{' '}
+          <a href={site.licenseUrl} rel="license noopener" class={linkClass}>{site.license} 4.0</a>.
+        </p>
+        <p class="mt-8 text-sm leading-relaxed text-muted">
+          This summary is a plain-language aid, not legal advice, and it is not the license itself. Only the{' '}
+          <a href={site.licenseUrl} rel="license noopener" class={linkClass}>legal code</a> is binding. Fair use and
+          other exceptions still apply. The license gives no warranties, and it does not cover other rights such as
+          publicity, privacy, or moral rights.
+        </p>
+      </div>
+    </section>
+  </div>
+</Layout>
