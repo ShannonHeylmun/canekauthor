@@ -6,9 +6,12 @@ import { url } from '../lib/url';
 interface Props {
   title?: string;
   description?: string;
+  /** Vertically centre short content between header and footer. */
+  centered?: boolean;
 }
 
 const {
+  centered = false,
   title = `${site.title} — ${site.author}`,
   description = `${site.title} by ${site.author}. ${site.genre}. Read it free, or buy a signed copy.`,
 } = Astro.props;
@@ -28,7 +31,7 @@ const year = new Date().getFullYear();
     <title>{title}</title>
     <meta name="description" content={description} />
   </head>
-  <body class="min-h-screen">
+  <body class="flex min-h-screen flex-col">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
@@ -70,7 +73,7 @@ const year = new Date().getFullYear();
       </div>
     </header>
 
-    <main id="main">
+    <main id="main" class:list={['flex-1', centered && 'flex flex-col justify-center']}>
       <slot />
     </main>
 
