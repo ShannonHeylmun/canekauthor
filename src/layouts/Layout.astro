@@ -1,0 +1,89 @@
+---
+import '../styles/global.css';
+import { nav, site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${site.title} — ${site.author}`,
+  description = `${site.title} by ${site.author}. ${site.genre}. Read it free, or buy a signed copy.`,
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body class="min-h-screen">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+      >Skip to content</a
+    >
+
+    <header>
+      <div class="mx-auto max-w-6xl px-6 lg:px-10">
+        <div
+          class="grid gap-4 border-b border-line py-5 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:items-center md:gap-16"
+        >
+          <a href="/" class="justify-self-start text-[1.0625rem] font-bold tracking-[0.12em] uppercase">{site.author}</a>
+          <nav aria-label="Main">
+            <ul class="grid grid-cols-3 gap-x-4 gap-y-2 text-[0.9375rem] sm:flex sm:flex-wrap sm:gap-x-6">
+              {
+                nav.map((item) => {
+                  const current = item.href === path;
+                  const lead = item.label === 'Read Free';
+                  return (
+                    <li>
+                      <a
+                        href={item.href}
+                        aria-current={current ? 'page' : undefined}
+                        class:list={[
+                          'underline-offset-[6px] decoration-[1.5px] hover:underline',
+                          lead ? 'text-rust' : 'text-ink',
+                        ]}
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="mt-24 bg-ink text-white">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-12 text-sm sm:flex-row sm:items-end sm:justify-between lg:px-10"
+      >
+        <div>
+          <p class="font-serif text-lg font-bold tracking-[0.12em] uppercase">{site.author}</p>
+          <p class="mt-2 text-white/70">
+            {site.genre} · {site.license} · [Contact] · [Policies]
+          </p>
+        </div>
+        <p class="text-white/70">© {year} {site.author}</p>
+      </div>
+    </footer>
+  </body>
+</html>

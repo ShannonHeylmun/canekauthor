@@ -1,0 +1,103 @@
+@import "@fontsource-variable/noto-serif";
+@import "@fontsource-variable/noto-sans";
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Noto Serif Variable", Georgia, serif;
+  --font-sans: "Noto Sans Variable", system-ui, sans-serif;
+
+  --color-paper: #ffffff;
+  --color-ink: #121212;
+  --color-muted: #5f5c57;
+  --color-panel: #f6f5f3;
+  --color-line: #e6e3de;
+  --color-rust: #a13126;
+  --color-rust-deep: #85281f;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-rust);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rust);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+@layer components {
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding-inline: 2rem;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 0.3rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition:
+      background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-solid {
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  .btn-solid:hover {
+    background: var(--color-rust);
+    border-color: var(--color-rust);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  .btn-outline:hover {
+    background: var(--color-ink);
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
