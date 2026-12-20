@@ -49,7 +49,7 @@ const year = new Date().getFullYear();
               {
                 nav.map((item) => {
                   const href = url(item.href);
-                  const current = href === path;
+                  const current = !item.href.includes('#') && href.replace(/(.)\/$/, '$1') === path;
                   const lead = item.label === 'Read Free';
                   return (
                     <li>

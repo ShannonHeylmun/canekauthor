@@ -13,6 +13,7 @@ export const site = {
 };
 
 export const nav = [
+  { label: 'TLDR', href: '/' },
   { label: 'Read Free', href: '/read' },
   { label: 'Buy', href: '/buy' },
   { label: 'Ledger', href: '/ledger' },
