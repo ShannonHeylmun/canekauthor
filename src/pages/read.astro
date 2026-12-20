@@ -115,19 +115,19 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
         {
           printEditions.map((e) => (
             <li class="flex gap-4 rounded-md border border-line bg-panel px-4 py-5 sm:gap-5 sm:px-6 sm:py-6">
-              {/* Cover box stretches to the text column's height; width follows the cover's aspect ratio. */}
-              <div class="relative aspect-[423/633] shrink-0">
-                <Image
-                  src={cover}
-                  alt=""
-                  widths={[160, 320]}
-                  sizes="10rem"
-                  class="absolute inset-0 h-full w-full object-cover"
-                />
-              </div>
+              {/* Fixed-width cover, sized to be at least as tall as the text. The
+                  text column stretches to the cover's height and pins the button
+                  to the bottom, so both line up top and bottom. */}
+              <Image
+                src={cover}
+                alt=""
+                widths={[136, 272]}
+                sizes="(min-width: 640px) 8rem, 8.5rem"
+                class="h-auto w-[8.5rem] shrink-0 self-start sm:w-32"
+              />
               <div class="flex min-w-0 flex-1 flex-col">
                 <h3 class="font-serif text-[1.25rem] leading-tight font-bold">
-                  {/* Fixed two-line title on mobile keeps the text height, and so the cover size, stable. */}
+                  {/* Two-line title on mobile: the narrow column would wrap it unevenly anyway. */}
                   Signed <span class="block sm:inline">{e.format}</span>
                 </h3>
                 <p class="tabular mt-2 font-serif text-[1.75rem] leading-none font-bold">{e.signedPrice}</p>
