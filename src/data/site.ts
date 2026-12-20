@@ -71,11 +71,11 @@ export const printEditions = [
 ];
 
 export const editions = [
-  { label: 'Free digital', price: '$0', lines: ['EPUB + PDF', 'Share verbatim'] },
+  { label: 'Free digital', price: '$0', lines: ['EPUB + PDF', 'Share it with anyone'] },
   ...printEditions.map((e) => ({
     label: e.format,
     price: e.price,
-    lines: [`Signed ${e.signedPrice} (+$10 charity upsell)`, 'Author profit donated — first year'],
+    lines: ['$5 goes to charity', `Signed ${e.signedPrice} — $15 goes to charity`],
   })),
 ];
 
