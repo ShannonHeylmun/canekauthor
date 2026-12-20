@@ -15,8 +15,8 @@ export const site = {
 export const nav = [
   { label: 'Read Free', href: '/read' },
   { label: 'Buy', href: '/buy' },
-  { label: 'License', href: '/license' },
   { label: 'Ledger', href: '/ledger' },
+  { label: 'License', href: '/license' },
   { label: 'About', href: '/about' },
   { label: 'Newsletter', href: '/#newsletter' },
 ];
