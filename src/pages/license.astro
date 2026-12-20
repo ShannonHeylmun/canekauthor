@@ -5,6 +5,7 @@ import { url } from '../lib/url';
 
 const freedoms = [
   { title: 'Share', text: 'Copy and redistribute the book in any medium or format.' },
+  { title: 'Create (additional permissions)', text: 'Fan work and short audio excerpts as described above — beyond what CC BY-NC-ND alone allows. Translations are not permitted.' },
 ];
 
 const conditions = [
@@ -30,6 +31,8 @@ const examples = [
   { ok: true, text: 'Email the PDF or EPUB to a friend.' },
   { ok: true, text: 'Post the unmodified files on a free website or blog.' },
   { ok: true, text: 'Print copies for a book club, given away at no charge.' },
+  { ok: true, text: 'Post fan art, a video essay, or short fan fiction, labeled unofficial, with credit and a link to the free edition.' },
+  { ok: true, text: 'Share the Chapter 1 audio sample or an excerpt up to 750 words / five minutes.' },
   { ok: false, text: 'Sell copies, or bundle the book with something you sell.' },
   { ok: false, text: 'Publish a translation, abridgement, or adaptation.' },
   { ok: false, text: 'Distribute the files behind DRM or a paywall.' },
@@ -39,7 +42,7 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
 ---
 
 <Layout
-  title={`License — ${site.author}`}
+  title={`Creative Commons for Creators — ${site.author}`}
   description={`${site.title} is licensed ${site.license} 4.0. Share it freely, unmodified, for non-commercial use.`}
 >
   <div class="mx-auto max-w-6xl px-6 lg:px-10">
@@ -53,7 +56,7 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
           id="page-heading"
           class="font-serif text-[clamp(2.5rem,5vw,3.5rem)] leading-[1.05] font-bold tracking-[-0.015em]"
         >
-          Share it freely
+          Creative Commons for Creators
         </h1>
         <p class="mt-6 text-lg leading-relaxed text-muted">
           {site.title} is licensed under the {site.licenseName} license. Pass it on to anyone, as long as it stays
@@ -72,6 +75,19 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
         </div>
       </div>
     </section>
+
+    <section id="additional-permissions" aria-labelledby="permissions-heading" class="mt-14 grid scroll-mt-24 gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16">
+      <h2 id="permissions-heading" class="font-serif text-[2.25rem] leading-tight font-bold">Additional creator permissions</h2>
+      <div class="max-w-[60ch] space-y-4 leading-relaxed text-muted">
+        <p>On top of {site.license}, the author permits:</p>
+        <ul class="list-disc space-y-2 pl-5">
+          <li>Fan art, edits, memes, video essays, skits, and short-form fan fiction, comics, audio, and video that do not continue or adapt the story as a whole — including on ad-supported or monetized platforms, keeping platform revenue.</li>
+          <li>Sharing the designated Chapter 1 audio sample (with Prologue if under about 30 minutes) and short excerpts up to 750 words or five minutes per piece; no other complete chapter or reconstructive series.</li>
+        </ul>
+        <p>Conditions: credit the author, link to the free edition, label fan work unofficial, and keep access free. Reserved: sequels and continuations, film/TV/stage and full-audiobook adaptation, translation, selling copies or merchandise, and paywalls.</p>
+      </div>
+    </section>
+
 
     <section
       aria-labelledby="summary-heading"
@@ -125,17 +141,6 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
     </section>
 
 
-    <section id="additional-permissions" aria-labelledby="permissions-heading" class="mt-14 grid scroll-mt-24 gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16">
-      <h2 id="permissions-heading" class="font-serif text-[2.25rem] leading-tight font-bold">Additional creator permissions</h2>
-      <div class="max-w-[60ch] space-y-4 leading-relaxed text-muted">
-        <p>On top of {site.license}, the author permits:</p>
-        <ul class="list-disc space-y-2 pl-5">
-          <li>Fan art, edits, memes, video essays, skits, and short-form fan fiction, comics, audio, and video that do not continue or adapt the story as a whole — including on ad-supported or monetized platforms, keeping platform revenue.</li>
-          <li>Sharing the designated Chapter 1 audio sample (with Prologue if under about 30 minutes) and short excerpts up to 750 words or five minutes per piece; no other complete chapter or reconstructive series.</li>
-        </ul>
-        <p>Conditions: credit the author, link to the free edition, label fan work unofficial, and keep access free. Reserved: sequels and continuations, film/TV/stage and full-audiobook adaptation, translation, selling copies or merchandise, and paywalls.</p>
-      </div>
-    </section>
 
     <section
       aria-labelledby="credit-heading"

@@ -17,7 +17,7 @@ export const nav = [
   { label: 'Read Free', href: '/read' },
   { label: 'Buy', href: '/buy' },
   { label: 'Ledger', href: '/ledger' },
-  { label: 'License', href: '/license' },
+  { label: 'Creative Commons for Creators', href: '/license' },
   { label: 'About', href: '/about' },
   { label: 'Newsletter', href: '/#newsletter' },
 ];
