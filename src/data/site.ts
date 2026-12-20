@@ -12,6 +12,8 @@ export const site = {
   newsletterAction: '',
 };
 
+export const coverAlt = `Cover of ${site.title}, a novel by ${site.author}: burgundy and gold antique-style cover with Andean artifacts in a circular medallion.`;
+
 export const nav = [
   { label: 'TLDR', href: '/' },
   { label: 'Read Free', href: '/read' },
