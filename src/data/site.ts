@@ -14,12 +14,13 @@ export const site = {
 
 export const coverAlt = `Cover of ${site.title}, a novel by ${site.author}: burgundy and gold antique-style cover with Andean artifacts in a circular medallion.`;
 
-export const nav = [
+// `short` replaces `label` below the lg breakpoint, where the full label would wrap the header nav.
+export const nav: { label: string; short?: string; href: string }[] = [
   { label: 'TLDR', href: '/' },
   { label: 'Read Free', href: '/read' },
   { label: 'Buy', href: '/buy' },
   { label: 'Ledger', href: '/ledger' },
-  { label: 'Creative Commons for Creators', href: '/license' },
+  { label: 'Creative Commons for Creators', short: 'CC for Creators', href: '/license' },
   { label: 'About', href: '/about' },
   { label: 'Newsletter', href: '/#newsletter' },
 ];
