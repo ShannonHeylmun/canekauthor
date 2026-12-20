@@ -23,7 +23,7 @@ import { url } from '../lib/url';
           Buy {site.title}
         </h1>
         <p class="mt-6 text-lg leading-relaxed text-muted">
-          Paperback or hardcover. Signed copies ship direct from the author.
+          Paperback or hardcover, however you like to read. If you want one signed, I’ll send it myself — it gives a little more to charity.
         </p>
       </div>
     </section>
@@ -37,16 +37,16 @@ import { url } from '../lib/url';
               <h3 class="label text-rust">{e.format}</h3>
               <p class="tabular mt-3 font-serif text-[2.5rem] leading-none font-bold">{e.price}</p>
               <p class="mt-4 leading-relaxed text-muted">
-                Signed <span class="tabular">{e.signedPrice}</span>
+                I’m donating all profits from the first year<br />Signed <span class="tabular">{e.signedPrice}</span> — gives a little more
                 <br />
                 {e.detail}
               </p>
               <div class="mt-auto flex flex-col gap-3 pt-8">
-                <PendingAction href={e.signedHref} tip="Coming soon" variant="solid" class="w-full">
-                  Buy signed · <span class="tabular ml-1">{e.signedPrice}</span>
-                </PendingAction>
-                <PendingAction href={e.href} tip="Coming soon" variant="outline" class="w-full">
+                <PendingAction href={e.href} tip="Coming soon" variant="solid" class="w-full">
                   Buy {e.format.toLowerCase()} · <span class="tabular ml-1">{e.price}</span>
+                </PendingAction>
+                <PendingAction href={e.signedHref} tip="Coming soon" variant="outline" class="w-full">
+                  Signed · <span class="tabular ml-1">{e.signedPrice}</span>
                 </PendingAction>
               </div>
             </li>
@@ -73,7 +73,7 @@ import { url } from '../lib/url';
       aria-labelledby="pledge-heading"
       class="mt-14 grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
     >
-      <h2 id="pledge-heading" class="font-serif text-[2.25rem] leading-tight font-bold">The pledge</h2>
+      <h2 id="pledge-heading" class="font-serif text-[2.25rem] leading-tight font-bold">Where the money goes</h2>
       <p class="max-w-[60ch] text-lg leading-relaxed text-muted">{pledge}</p>
     </section>
   </div>

@@ -17,7 +17,7 @@ export const nav = [
   { label: 'Read Free', href: '/read' },
   { label: 'Buy', href: '/buy' },
   { label: 'Ledger', href: '/ledger' },
-  { label: 'License', href: '/license' },
+  { label: 'Creative Commons for Creators', href: '/license' },
   { label: 'About', href: '/about' },
   { label: 'Newsletter', href: '/#newsletter' },
 ];
@@ -71,17 +71,17 @@ export const printEditions = [
 ];
 
 export const editions = [
-  { label: 'Free digital', price: '$0', lines: ['EPUB + PDF', 'Share verbatim'] },
+  { label: 'Free digital', price: '$0', lines: ['EPUB + PDF', 'Share it with anyone'] },
   ...printEditions.map((e) => ({
     label: e.format,
     price: e.price,
-    lines: [`Signed ${e.signedPrice}`, e.detail],
+    lines: ['I’m donating all profits from the first year', `Signed ${e.signedPrice} — gives a little more`],
   })),
 ];
 
-export const pledgeShort = 'No personal profit beyond per-copy print, shipping, and fees — at least the first year.';
+export const pledgeShort = 'I’m donating all profits from the first year.';
 
-export const pledge = `${pledgeShort} 100% beyond per-copy costs through GlobalGiving to children’s literacy in rural Peru.`;
+export const pledge = `I’m donating all profits from the first year to [PLACEHOLDER CHARITY]. I wrote this to be read, not to make money from it. Read it free. If you want to pay something, pay what feels right. Buy it in print if you like holding a book. A signed copy just gives a little more.`;
 
 // Charity ledger, one entry per quarter, newest first. Leave empty until the
 // first quarter closes: the table shows placeholder rows. `receiptHref` links
