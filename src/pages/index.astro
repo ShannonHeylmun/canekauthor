@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import { editions, pledge, site } from '../data/site';
+import { coverAlt, editions, pledge, site } from '../data/site';
 import { url } from '../lib/url';
 import cover from '../assets/cover.jpg';
 import sketch from '../assets/sketch-huamachuco.png';
@@ -23,7 +23,7 @@ const steps = [
       <div class="mx-auto w-full max-w-[16rem] sm:max-w-[22rem] md:max-w-[27rem]">
         <Image
           src={cover}
-          alt={`Cover of Discovering Wonder, a novel by Canek Acosta: burgundy and gold antique-style cover with Andean artifacts in a circular medallion.`}
+          alt={coverAlt}
           widths={[360, 540, 720, 846]}
           sizes="(min-width: 768px) 27rem, (min-width: 640px) 22rem, 16rem"
           loading="eager"
@@ -124,7 +124,7 @@ const steps = [
     >
       <h2 id="newsletter-heading" class="font-serif text-[1.5rem] leading-tight font-bold md:pt-2.5">Trilogy newsletter</h2>
       <div class="max-w-[33rem]">
-              <script async is:inline data-uid="f0d563cbaf" src="https://canek-acosta.kit.com/f0d563cbaf/index.js"></script>
+        <script async is:inline data-uid="f0d563cbaf" src="https://canek-acosta.kit.com/f0d563cbaf/index.js"></script>
       </div>
     </section>
   </div>
