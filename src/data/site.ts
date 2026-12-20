@@ -75,13 +75,13 @@ export const editions = [
   ...printEditions.map((e) => ({
     label: e.format,
     price: e.price,
-    lines: ['I don’t keep the profits', `Signed ${e.signedPrice} — gives a little more`],
+    lines: ['I’m donating all profits from the first year', `Signed ${e.signedPrice} — gives a little more`],
   })),
 ];
 
-export const pledgeShort = 'I’m not keeping the profits, at least for the first year.';
+export const pledgeShort = 'I’m donating all profits from the first year.';
 
-export const pledge = `I wrote this to be read, not to make money from it. So for at least the first year, every dollar I would have kept — beyond printing, shipping, and fees — goes to [PLACEHOLDER CHARITY]. Read it free. If you want to pay something, pay what feels right. Buy it in print if you like holding a book. A signed copy just gives a little more.`;
+export const pledge = `I’m donating all profits from the first year to [PLACEHOLDER CHARITY]. I wrote this to be read, not to make money from it. Read it free. If you want to pay something, pay what feels right. Buy it in print if you like holding a book. A signed copy just gives a little more.`;
 
 // Charity ledger, one entry per quarter, newest first. Leave empty until the
 // first quarter closes: the table shows placeholder rows. `receiptHref` links
