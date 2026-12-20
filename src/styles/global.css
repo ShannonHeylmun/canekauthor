@@ -97,6 +97,23 @@
     background: var(--color-ink);
     color: #fff;
   }
+
+  .btn-outline-rust {
+    border-color: var(--color-rust);
+    background: transparent;
+    color: var(--color-rust);
+  }
+
+  .btn-outline-rust:hover {
+    background: var(--color-rust);
+    color: #fff;
+  }
+
+  .btn-sm {
+    min-height: 2.5rem;
+    padding-inline: 1.25rem;
+    font-size: 0.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

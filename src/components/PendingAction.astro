@@ -7,7 +7,7 @@ import { url } from '../lib/url';
 interface Props {
   href?: string;
   tip: string;
-  variant?: 'solid' | 'outline';
+  variant?: 'solid' | 'outline' | 'outline-rust';
   download?: boolean;
   class?: string;
 }
@@ -48,6 +48,11 @@ const tipId = `tip-${Math.random().toString(36).slice(2, 9)}`;
   .pending .btn-outline[aria-disabled='true']:hover {
     background: transparent;
     color: var(--color-ink);
+  }
+
+  .pending .btn-outline-rust[aria-disabled='true']:hover {
+    background: transparent;
+    color: var(--color-rust);
   }
 
   .pending-tip {
