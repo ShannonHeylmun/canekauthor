@@ -75,7 +75,7 @@ export const editions = [
   ...printEditions.map((e) => ({
     label: e.format,
     price: e.price,
-    lines: ['All profits go to charity', `Signed ${e.signedPrice} — gives a little more`],
+    lines: ['I don’t keep the profits', `Signed ${e.signedPrice} — gives a little more`],
   })),
 ];
 
