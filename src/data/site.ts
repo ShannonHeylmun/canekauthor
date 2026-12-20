@@ -75,13 +75,13 @@ export const editions = [
   ...printEditions.map((e) => ({
     label: e.format,
     price: e.price,
-    lines: [`Signed ${e.signedPrice}`, e.detail],
+    lines: [`Signed ${e.signedPrice} (+$10 charity upsell)`, 'Author profit donated — first year'],
   })),
 ];
 
 export const pledgeShort = 'No personal profit beyond per-copy print, shipping, and fees — at least the first year.';
 
-export const pledge = `${pledgeShort} 100% beyond per-copy costs through GlobalGiving to children’s literacy in rural Peru.`;
+export const pledge = `For at least the first year of sales, 100% of author profits — everything beyond per-copy print, shipping, and fees — goes to [PLACEHOLDER CHARITY]. The ebook is free; pay what you want if you choose. Print profits are donated, and the $10 signed premium is a charity upsell on top.`;
 
 // Charity ledger, one entry per quarter, newest first. Leave empty until the
 // first quarter closes: the table shows placeholder rows. `receiptHref` links
