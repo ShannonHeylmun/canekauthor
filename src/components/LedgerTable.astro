@@ -1,0 +1,50 @@
+---
+// Quarterly charity ledger table. Shows placeholder rows until the first
+// quarter is published in `ledger` (src/data/site.ts).
+import { ledger } from '../data/site';
+import { url } from '../lib/url';
+
+const columns = ['Quarter', 'Copies', 'Per-copy costs', 'Donated', 'Receipt'];
+const placeholderRows = 3;
+const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hover:text-rust';
+---
+
+<div class="overflow-x-auto">
+  <table class="tabular w-full min-w-[36rem] text-left">
+    <caption class="sr-only">
+      {ledger.length ? 'Copies sold, per-copy costs, and donations by quarter' : 'No quarters published yet'}
+    </caption>
+    <thead>
+      <tr class="border-b border-line">
+        {columns.map((c) => <th scope="col" class="label pb-3 pr-4 font-bold text-muted">{c}</th>)}
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-line">
+      {
+        ledger.length
+          ? ledger.map((r) => (
+              <tr>
+                <th scope="row" class="py-3 pr-4 font-normal">{r.quarter}</th>
+                <td class="py-3 pr-4">{r.copies}</td>
+                <td class="py-3 pr-4">{r.perCopyCosts}</td>
+                <td class="py-3 pr-4 font-bold">{r.donated}</td>
+                <td class="py-3">
+                  {r.receiptHref ? (
+                    <a href={url(r.receiptHref)} class={linkClass}>
+                      View<span class="sr-only"> receipt for {r.quarter}</span>
+                    </a>
+                  ) : (
+                    <span class="text-muted">Pending</span>
+                  )}
+                </td>
+              </tr>
+            ))
+          : Array.from({ length: placeholderRows }, () => (
+              <tr aria-hidden="true" class="text-muted">
+                {columns.map(() => <td class="py-3 pr-4">[—]</td>)}
+              </tr>
+            ))
+      }
+    </tbody>
+  </table>
+</div>

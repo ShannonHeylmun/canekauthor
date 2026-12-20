@@ -23,11 +23,27 @@ export const nav = [
 
 // Free edition files. Leave `href` empty until the asset exists: the button
 // renders disabled with a "coming soon" tooltip. Set it (e.g. '/files/discovering-wonder.pdf'
-// with the file in public/files/) to turn it into a live download.
-export const downloads: { format: string; detail: string; href: string }[] = [
-  { format: 'PDF', detail: 'Print layout, any device', href: '' },
-  { format: 'EPUB', detail: 'Reflowable, for e-readers', href: '' },
+// with the file in public/files/) to turn it into a live download. The first
+// entry gets the solid (primary) button.
+export const downloads: { format: string; href: string }[] = [
+  { format: 'EPUB', href: '' },
+  { format: 'PDF', href: '' },
 ];
+
+// Shown under the download buttons. Replace the bracketed placeholders once
+// the files exist; leave `mirrorHref` empty until the Internet Archive copy is up.
+export const downloadInfo = {
+  meta: '[File size / version / date]',
+  mirrorLabel: '[Internet Archive link]',
+  mirrorHref: '',
+};
+
+// Optional support for free readers. Leave an `href` empty until it exists:
+// the button renders disabled with a "coming soon" tooltip.
+export const support = {
+  payWhatYouWantHref: '',
+  globalGivingHref: '',
+};
 
 // Print editions. Leave an `href` empty until that checkout exists: the button
 // renders disabled with a "coming soon" tooltip. `signedHref` is the direct
@@ -38,6 +54,7 @@ export const printEditions = [
     price: '$24.99',
     signedPrice: '$34.99',
     detail: 'Direct + retail',
+    signedNote: '[Shipping / stock]',
     href: '',
     signedHref: '',
   },
@@ -46,6 +63,7 @@ export const printEditions = [
     price: '$39.99',
     signedPrice: '$49.99',
     detail: 'Gift edition',
+    signedNote: '[Gift bundle option]',
     href: '',
     signedHref: '',
   },
@@ -60,8 +78,9 @@ export const editions = [
   })),
 ];
 
-export const pledge =
-  'No personal profit beyond per-copy print, shipping, and fees — at least the first year. 100% beyond per-copy costs through GlobalGiving to children’s literacy in rural Peru.';
+export const pledgeShort = 'No personal profit beyond per-copy print, shipping, and fees — at least the first year.';
+
+export const pledge = `${pledgeShort} 100% beyond per-copy costs through GlobalGiving to children’s literacy in rural Peru.`;
 
 // Charity ledger, one entry per quarter, newest first. Leave empty until the
 // first quarter closes: the table shows placeholder rows. `receiptHref` links
