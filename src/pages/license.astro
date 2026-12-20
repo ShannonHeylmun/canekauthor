@@ -3,9 +3,77 @@ import Layout from '../layouts/Layout.astro';
 import { site } from '../data/site';
 import { url } from '../lib/url';
 
+const shortVersion = [
+  {
+    title: 'Make things',
+    text: 'Fan art, memes, cosplay, edits, quote graphics, reviews, discussion, podcasts, video essays, and standalone fan scenes — as much as you like, with no aggregate cap.',
+  },
+  {
+    title: 'Share excerpts and clips',
+    text: 'Chapter 1 is the designated sample (plus the Prologue if together they run under about 30 minutes). Share it, or record your own unofficial version of it. Elsewhere, short excerpts up to 750 words or five minutes per piece, up to 5,000 words or about 35 minutes total per creator beyond the sample.',
+  },
+  {
+    title: 'Keep fan stories standalone',
+    text: 'Standalone fan fiction to 2,500 words, comics to 20 pages, skits and short video or audio drama to 10 minutes; a connected arc to 10,000 words, 60 pages, or 30 minutes. No sequels, retellings, or serialized seasons.',
+  },
+  {
+    title: 'Monetize the platform, not the book',
+    text: 'Post permitted work on monetized platforms and keep the ad and platform revenue. Voluntary tips and general support are fine while access stays free. No paywalls, paid downloads, commissions, merchandise, or sponsorships implying my endorsement.',
+  },
+  {
+    title: 'Four conditions',
+    text: 'Credit me, link to the free edition where practical, label fan work unofficial, and keep access free.',
+  },
+  {
+    title: 'Ask first',
+    text: 'Translation, the full audiobook and full read-along, whole-story adaptation, sequels and continuations, commercial editions, merchandise, paywalls, and Books 2–3.',
+  },
+];
+
+const plainTerms = [
+  {
+    yes: 'Share the complete Book 1 unchanged, noncommercially, with credit',
+    no: 'Sell copies, charge for access, or paywall the Book or permitted work',
+    ask: 'Translation of the Book or of excerpts beyond ordinary quotation',
+  },
+  {
+    yes: 'Fan art, memes, cosplay, edits, quote graphics — no aggregate cap',
+    no: 'Merchandise, paid commissions, or selling fan work or prints',
+    ask: 'Full audiobook or full read-along',
+  },
+  {
+    yes: 'Reviews, discussion, podcasts, video essays, including about the ending',
+    no: 'A sequel, prequel, retelling, or serialized fan season',
+    ask: 'Film, TV, stage, or game adaptation of the story',
+  },
+  {
+    yes: 'Share or record your own unofficial Chapter 1 sample',
+    no: 'Any other complete chapter, or excerpts that reconstruct the Book',
+    ask: 'Commercial editions or commercial distribution',
+  },
+  {
+    yes: 'Short excerpts within the per-piece and aggregate limits',
+    no: 'Cloning my voice or an official narrator’s voice',
+    ask: 'Any use of Books 2–3',
+  },
+  {
+    yes: 'Keep ad/platform revenue; accept voluntary tips while access is free',
+    no: 'Sponsorships implying my endorsement; charity claims not agreed in writing',
+    ask: 'Anything bigger than the caps in the formal policy',
+  },
+  {
+    yes: 'Accessibility formats; classroom, library, book-club, archival use',
+    no: 'Presenting fan work as official or endorsed',
+    ask: '—',
+  },
+];
+
 const freedoms = [
   { title: 'Share', text: 'Copy and redistribute the book in any medium or format.' },
-  { title: 'Create (additional permissions)', text: 'Fan work and short audio excerpts as described above — beyond what CC BY-NC-ND alone allows. Translations are not permitted.' },
+  {
+    title: 'Create (additional permissions)',
+    text: 'Fan work and short audio excerpts as described above — beyond what CC BY-NC-ND alone allows. Translations are not permitted.',
+  },
 ];
 
 const conditions = [
@@ -27,23 +95,12 @@ const conditions = [
   },
 ];
 
-const examples = [
-  { ok: true, text: 'Email the PDF or EPUB to a friend.' },
-  { ok: true, text: 'Post the unmodified files on a free website or blog.' },
-  { ok: true, text: 'Print copies for a book club, given away at no charge.' },
-  { ok: true, text: 'Post fan art, a video essay, or short fan fiction, labeled unofficial, with credit and a link to the free edition.' },
-  { ok: true, text: 'Share the Chapter 1 audio sample or an excerpt up to 750 words / five minutes.' },
-  { ok: false, text: 'Sell copies, or bundle the book with something you sell.' },
-  { ok: false, text: 'Publish a translation, abridgement, or adaptation.' },
-  { ok: false, text: 'Distribute the files behind DRM or a paywall.' },
-];
-
 const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hover:text-rust';
 ---
 
 <Layout
   title={`Creative Commons for Creators — ${site.author}`}
-  description={`${site.title} is licensed ${site.license} 4.0. Share it freely, unmodified, for non-commercial use.`}
+  description={`${site.title} is licensed ${site.license} 4.0, with additional creator permissions for fan work, excerpts, and the Chapter 1 sample.`}
 >
   <div class="mx-auto max-w-6xl px-6 lg:px-10">
     <section
@@ -51,7 +108,7 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
       class="grid gap-6 pt-16 sm:pt-20 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16 lg:pt-24"
     >
       <p class="label text-rust md:pt-4">{site.license} 4.0</p>
-      <div class="max-w-[36rem]">
+      <div class="max-w-[42rem]">
         <h1
           id="page-heading"
           class="font-serif text-[clamp(2.5rem,5vw,3.5rem)] leading-[1.05] font-bold tracking-[-0.015em]"
@@ -59,42 +116,130 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
           Creative Commons for Creators
         </h1>
         <p class="mt-6 text-lg leading-relaxed text-muted">
-          {site.title} is licensed under the {site.licenseName} license. Pass it on to anyone, as long as it stays
-          free, credited, and unchanged. Beyond the CC terms, the author grants <a href="#additional-permissions" class="underline decoration-[1.5px] underline-offset-4">additional creator permissions</a> for fan work and audio excerpts.
+          I wrote <i>{site.title}</i> to be read, not to sit behind a gate. Book 1 is free to share, and I want people
+          to make things from it — art, videos, arguments, scenes of their own. This page says, in plain English, what
+          you can do without asking me, and what to ask about first.
         </p>
         <div class="mt-9 flex flex-wrap gap-4">
-          <a
-            href={site.licenseUrl}
-            rel="license noopener"
-            target="_blank"
-            class="btn btn-solid flex-1 sm:flex-none sm:min-w-[13rem]"
-          >
-            Read the legal code<span class="sr-only"> (opens in a new tab)</span>
+          <a href={url('/creator-permissions')} class="btn btn-solid flex-1 sm:flex-none sm:min-w-[13rem]">
+            Formal creator permissions
           </a>
           <a href={url('/read')} class="btn btn-outline flex-1 sm:flex-none sm:min-w-[13rem]">Read free</a>
         </div>
       </div>
     </section>
 
-    <section id="additional-permissions" aria-labelledby="permissions-heading" class="mt-14 grid scroll-mt-24 gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16">
-      <h2 id="permissions-heading" class="font-serif text-[2.25rem] leading-tight font-bold">Additional creator permissions</h2>
-      <div class="max-w-[60ch] space-y-4 leading-relaxed text-muted">
-        <p>On top of {site.license}, the author permits:</p>
-        <ul class="list-disc space-y-2 pl-5">
-          <li>Fan art, edits, memes, video essays, skits, and short-form fan fiction, comics, audio, and video that do not continue or adapt the story as a whole — including on ad-supported or monetized platforms, keeping platform revenue.</li>
-          <li>Sharing the designated Chapter 1 audio sample (with Prologue if under about 30 minutes) and short excerpts up to 750 words or five minutes per piece; no other complete chapter or reconstructive series.</li>
-        </ul>
-        <p>Conditions: credit the author, link to the free edition, label fan work unofficial, and keep access free. Reserved: sequels and continuations, film/TV/stage and full-audiobook adaptation, translation, selling copies or merchandise, and paywalls.</p>
+    <section
+      aria-labelledby="share-heading"
+      class="mt-14 grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
+    >
+      <h2 id="share-heading" class="font-serif text-[2.25rem] leading-tight font-bold">Share it with anyone</h2>
+      <div class="max-w-[65ch] space-y-4 leading-relaxed text-muted">
+        <p>
+          Book 1 is released under {site.license} 4.0. You may copy and share the complete book, unchanged and
+          noncommercially, with credit. Send it to a friend, post the free edition where sharing is welcome, pass a
+          print copy along.
+        </p>
+        <p>
+          The free edition lives at <a href={url('/read')} class={linkClass}>canekauthor.com/read</a>. The Creative
+          Commons <a href={site.licenseUrl} rel="license noopener" class={linkClass}>legal code</a> remains the binding
+          CC license text.
+        </p>
       </div>
     </section>
 
+    <section
+      id="additional-permissions"
+      aria-labelledby="permissions-heading"
+      class="mt-14 grid scroll-mt-24 gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
+    >
+      <div>
+        <h2 id="permissions-heading" class="font-serif text-[2.25rem] leading-tight font-bold">
+          Additional Creator Permissions — the short version
+        </h2>
+        <a href={url('/creator-permissions')} class="btn btn-outline-rust mt-6">Read the formal policy</a>
+      </div>
+      <div class="max-w-[65ch]">
+        <p class="leading-relaxed text-muted">
+          On top of the Creative Commons license, I am giving creators extra permission. In short:
+        </p>
+        <ul class="mt-6 space-y-5">
+          {
+            shortVersion.map((item) => (
+              <li class="leading-relaxed text-muted">
+                <strong class="text-ink">{item.title}:</strong> {item.text}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-8 rounded-md border border-line bg-panel px-6 py-5 leading-relaxed">
+          The <a href={url('/creator-permissions')} class={linkClass}>formal creator permissions policy</a> is the
+          operative text. If this short version and the formal policy ever seem to differ, the formal policy governs —
+          and neither restricts anything the Creative Commons license or fair use already allows.
+        </p>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="plain-terms-heading"
+      class="mt-14 grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
+    >
+      <h2 id="plain-terms-heading" class="font-serif text-[2.25rem] leading-tight font-bold">
+        Plain terms: yes, no, and ask first
+      </h2>
+      <div class="min-w-0">
+        <div class="overflow-x-auto rounded-md border border-line">
+          <table class="w-full min-w-[42rem] border-collapse text-left text-[0.9375rem] leading-relaxed">
+            <thead class="bg-panel">
+              <tr>
+                <th scope="col" class="border-b border-line px-4 py-3 font-bold">Yes — go ahead</th>
+                <th scope="col" class="border-b border-line px-4 py-3 font-bold">No — not under these permissions</th>
+                <th scope="col" class="border-b border-line px-4 py-3 font-bold">Ask first</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                plainTerms.map((row) => (
+                  <tr class="align-top">
+                    <td class="border-b border-line px-4 py-3">{row.yes}</td>
+                    <td class="border-b border-line px-4 py-3 text-muted">{row.no}</td>
+                    <td class="border-b border-line px-4 py-3 text-muted">{row.ask}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-5 leading-relaxed text-muted">
+          For the complete definitions, caps, conditions, and reserved rights, read the{' '}
+          <a href={url('/creator-permissions')} class={linkClass}>formal creator permissions policy</a>.
+        </p>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="spoiler-heading"
+      class="mt-14 grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
+    >
+      <h2 id="spoiler-heading" class="font-serif text-[2.25rem] leading-tight font-bold">
+        Please don’t spoil the discovery
+      </h2>
+      <p class="max-w-[65ch] leading-relaxed text-muted">
+        Talk about the book as much as you like, including the ending — just label major spoilers clearly, and keep
+        major reveals out of titles, thumbnails, previews, quote graphics, and opening hooks. Let new readers discover
+        the Wonder, the ending, and the epilogue for themselves. This is a request, not a condition, and it never
+        limits criticism or discussion.
+      </p>
+    </section>
 
     <section
       aria-labelledby="summary-heading"
-      class="mt-20 grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
+      class="mt-14 grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
     >
-      <h2 id="summary-heading" class="font-serif text-[2.25rem] leading-tight font-bold">In plain terms</h2>
-      <div class="max-w-[60ch]">
+      <h2 id="summary-heading" class="font-serif text-[2.25rem] leading-tight font-bold">
+        The CC license in plain terms
+      </h2>
+      <div class="max-w-[65ch]">
         <h3 class="text-[0.9375rem] font-bold tracking-[0.08em] uppercase">You may</h3>
         <dl class="mt-4 space-y-4">
           {
@@ -122,42 +267,26 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
     </section>
 
     <section
-      aria-labelledby="examples-heading"
-      class="mt-14 grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
-    >
-      <h2 id="examples-heading" class="font-serif text-[2.25rem] leading-tight font-bold">For example</h2>
-      <ul class="max-w-[60ch] divide-y divide-line">
-        {
-          examples.map((e) => (
-            <li class="flex gap-4 py-3 leading-relaxed first:pt-0">
-              <span class={`w-10 shrink-0 text-sm font-bold uppercase ${e.ok ? 'text-ink' : 'text-muted'}`}>
-                {e.ok ? 'Yes' : 'No'}
-              </span>
-              <span class={e.ok ? 'text-ink' : 'text-muted'}>{e.text}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-
-
-    <section
       aria-labelledby="credit-heading"
       class="mt-14 grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
     >
-      <h2 id="credit-heading" class="font-serif text-[2.25rem] leading-tight font-bold">How to credit</h2>
-      <div class="max-w-[60ch]">
-        <p class="text-lg leading-relaxed text-muted">When you share the book, include a line like this:</p>
-        <p class="mt-4 rounded-md border border-line bg-panel px-6 py-5 leading-relaxed">
-          <i>{site.title}</i> by {site.author}, licensed under{' '}
-          <a href={site.licenseUrl} rel="license noopener" class={linkClass}>{site.license} 4.0</a>.
-        </p>
+      <h2 id="credit-heading" class="font-serif text-[2.25rem] leading-tight font-bold">Credit lines</h2>
+      <div class="max-w-[65ch]">
+        <div class="space-y-4">
+          <p class="rounded-md border border-line bg-panel px-6 py-5 leading-relaxed">
+            <i>{site.title}</i> by {site.author} — free edition: canekauthor.com/read — creator permissions:
+            canekauthor.com/license
+          </p>
+          <p class="rounded-md border border-line bg-panel px-6 py-5 leading-relaxed">
+            Unofficial fan work based on <i>{site.title}</i> by {site.author}. Not endorsed by the author. Read Book 1
+            free: canekauthor.com/read
+          </p>
+        </div>
         <p class="mt-8 text-sm leading-relaxed text-muted">
-          This summary is a plain-language aid, not legal advice, and it is not the license itself. Only the{' '}
-          <a href={site.licenseUrl} rel="license noopener" class={linkClass}>legal code</a> is binding. Fair use and
-          other exceptions still apply. The license gives no warranties, and it does not cover other rights such as
-          publicity, privacy, or moral rights.
+          This page is a plain-language aid, not legal advice. The Creative Commons{' '}
+          <a href={site.licenseUrl} rel="license noopener" class={linkClass}>legal code</a> governs the CC license, and
+          the <a href={url('/creator-permissions')} class={linkClass}>formal creator permissions policy</a> governs the
+          additional permissions. Fair use and other exceptions still apply.
         </p>
       </div>
     </section>
