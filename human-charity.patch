@@ -1,0 +1,56 @@
+diff --git a/src/data/site.ts b/src/data/site.ts
+index 8840d9d..8276246 100644
+--- a/src/data/site.ts
++++ b/src/data/site.ts
+@@ -75,13 +75,13 @@ export const editions = [
+   ...printEditions.map((e) => ({
+     label: e.format,
+     price: e.price,
+-    lines: ['All profits go to charity', `Signed ${e.signedPrice} — all profits go to charity`],
++    lines: ['All profits go to charity', `Signed ${e.signedPrice} — gives a little more`],
+   })),
+ ];
+ 
+-export const pledgeShort = 'No personal profit beyond per-copy print, shipping, and fees — at least the first year.';
++export const pledgeShort = 'I’m not keeping the profits, at least for the first year.';
+ 
+-export const pledge = `For at least the first year of sales, 100% of author profits — everything beyond per-copy print, shipping, and fees — goes to [PLACEHOLDER CHARITY]. The ebook is free; pay what you want if you choose. Print profits are donated, and the $10 signed premium is a charity upsell on top.`;
++export const pledge = `I wrote this to be read, not to make money from it. So for at least the first year, every dollar I would have kept — beyond printing, shipping, and fees — goes to [PLACEHOLDER CHARITY]. Read it free. If you want to pay something, pay what feels right. Buy it in print if you like holding a book. A signed copy just gives a little more.`;
+ 
+ // Charity ledger, one entry per quarter, newest first. Leave empty until the
+ // first quarter closes: the table shows placeholder rows. `receiptHref` links
+diff --git a/src/pages/buy.astro b/src/pages/buy.astro
+index f47a1ce..ba26125 100644
+--- a/src/pages/buy.astro
++++ b/src/pages/buy.astro
+@@ -23,7 +23,7 @@ import { url } from '../lib/url';
+           Buy {site.title}
+         </h1>
+         <p class="mt-6 text-lg leading-relaxed text-muted">
+-          Paperback or hardcover, unsigned from retailers. Signed copies are a charity upsell, shipped direct from the author.
++          Paperback or hardcover, however you like to read. If you want one signed, I’ll send it myself — it gives a little more to charity.
+         </p>
+       </div>
+     </section>
+@@ -37,7 +37,7 @@ import { url } from '../lib/url';
+               <h3 class="label text-rust">{e.format}</h3>
+               <p class="tabular mt-3 font-serif text-[2.5rem] leading-none font-bold">{e.price}</p>
+               <p class="mt-4 leading-relaxed text-muted">
+-                All profits go to charity<br />Charity upsell, signed <span class="tabular">{e.signedPrice}</span> — all profits go to charity
++                All profits go to charity<br />Signed <span class="tabular">{e.signedPrice}</span> — gives a little more
+                 <br />
+                 {e.detail}
+               </p>
+diff --git a/src/pages/read.astro b/src/pages/read.astro
+index 343317c..3ff5078 100644
+--- a/src/pages/read.astro
++++ b/src/pages/read.astro
+@@ -69,7 +69,7 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
+ 
+         <section aria-labelledby="support-heading" class="mt-5 rounded-md border border-line px-6 py-6 sm:px-8">
+           <h2 id="support-heading" class="font-serif text-[1.25rem] leading-tight font-bold">Optional support</h2>
+-          <p class="mt-1.5 text-sm text-muted">The ebook is free. Pay what you want — author proceeds go to [PLACEHOLDER CHARITY] for at least the first year — or give directly.</p>
++          <p class="mt-1.5 text-sm text-muted">It’s free, really. If you’d like to pay something anyway, pay what feels right — it goes to [PLACEHOLDER CHARITY], at least for the first year. Or give to them directly.</p>
+           <ul class="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+             <li>
+               <PendingAction
