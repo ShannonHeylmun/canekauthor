@@ -6,13 +6,13 @@
   --font-serif: "Noto Serif Variable", Georgia, serif;
   --font-sans: "Noto Sans Variable", system-ui, sans-serif;
 
-  --color-paper: #ffffff;
-  --color-ink: #121212;
-  --color-muted: #5f5c57;
-  --color-panel: #f6f5f3;
-  --color-line: #e6e3de;
-  --color-rust: #a13126;
-  --color-rust-deep: #85281f;
+  --color-paper: #f3ead9;
+  --color-ink: #2a1a12;
+  --color-muted: #6b5844;
+  --color-panel: #e4d5ba;
+  --color-line: #d8c6a3;
+  --color-rust: #4a1218;
+  --color-rust-deep: #360d12;
 }
 
 @layer base {

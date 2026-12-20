@@ -23,7 +23,7 @@ import { url } from '../lib/url';
           Buy {site.title}
         </h1>
         <p class="mt-6 text-lg leading-relaxed text-muted">
-          Paperback or hardcover. Signed copies ship direct from the author.
+          Paperback or hardcover, unsigned from retailers. Signed copies are a charity upsell, shipped direct from the author.
         </p>
       </div>
     </section>
@@ -37,16 +37,16 @@ import { url } from '../lib/url';
               <h3 class="label text-rust">{e.format}</h3>
               <p class="tabular mt-3 font-serif text-[2.5rem] leading-none font-bold">{e.price}</p>
               <p class="mt-4 leading-relaxed text-muted">
-                Signed <span class="tabular">{e.signedPrice}</span>
+                Charity upsell, signed <span class="tabular">{e.signedPrice}</span>
                 <br />
                 {e.detail}
               </p>
               <div class="mt-auto flex flex-col gap-3 pt-8">
-                <PendingAction href={e.signedHref} tip="Coming soon" variant="solid" class="w-full">
-                  Buy signed · <span class="tabular ml-1">{e.signedPrice}</span>
-                </PendingAction>
-                <PendingAction href={e.href} tip="Coming soon" variant="outline" class="w-full">
+                <PendingAction href={e.href} tip="Coming soon" variant="solid" class="w-full">
                   Buy {e.format.toLowerCase()} · <span class="tabular ml-1">{e.price}</span>
+                </PendingAction>
+                <PendingAction href={e.signedHref} tip="Coming soon" variant="outline" class="w-full">
+                  Charity upsell: signed · <span class="tabular ml-1">{e.signedPrice}</span>
                 </PendingAction>
               </div>
             </li>
