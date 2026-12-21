@@ -17,11 +17,9 @@ export const coverAlt = `Cover of ${site.title}, a novel by ${site.author}: burg
 export const nav = [
   { label: 'TLDR', href: '/' },
   { label: 'Read Free', href: '/read' },
-  { label: 'Buy', href: '/buy' },
-  { label: 'Ledger', href: '/ledger' },
-  { label: 'Creative Commons for Creators', href: '/license' },
-  { label: 'About', href: '/about' },
-  { label: 'Newsletter', href: '/#newsletter' },
+  { label: 'Buy a Copy', href: '/buy' },
+  { label: 'Share and Create', href: '/license' },
+  { label: 'Subscribe', href: '/#newsletter' },
 ];
 
 // Free edition files. Leave `href` empty until the asset exists: the button
