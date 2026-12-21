@@ -1,103 +1,94 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { creatorPermissionsPolicy, creatorPermissionsVersion } from '../data/creatorPermissions';
-import { site } from '../data/site';
-import { url } from '../lib/url';
+import Layout from "../layouts/Layout.astro";
+import { site } from "../data/site";
+import { url } from "../lib/url";
 
-const slugify = (title: string) =>
-  title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-
-const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hover:text-rust';
+const linkClass =
+  "font-bold text-ink underline decoration-rust/60 underline-offset-4 hover:text-rust hover:decoration-rust";
 ---
 
 <Layout
-  title={`Formal Creator Permissions — ${site.author}`}
-  description={`The formal Additional Creator Permissions policy for ${site.title} Book 1: fan work, excerpts, the Chapter 1 sample, monetization, and reserved rights.`}
+  title={`Creator Permissions — ${site.author}`}
+  description="Creator permissions for Discovering Wonder: share the book, make fan work, quote small portions, and ask first for larger uses."
 >
-  <div class="mx-auto max-w-6xl px-6 lg:px-10">
-    <section
-      aria-labelledby="page-heading"
-      class="grid gap-6 pt-16 sm:pt-20 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16 lg:pt-24"
-    >
-      <p class="label text-rust md:pt-4">Additional Creator Permissions</p>
-      <div class="max-w-[42rem]">
-        <h1
-          id="page-heading"
-          class="font-serif text-[clamp(2.5rem,5vw,3.5rem)] leading-[1.05] font-bold tracking-[-0.015em]"
-        >
-          Formal Creator Permissions
-        </h1>
-        <p class="mt-6 text-lg leading-relaxed text-muted">
-          This is the full, operative Additional Creator Permissions policy for <i>{site.title}</i>, Book 1. It sits
-          alongside the {site.license} 4.0 license and expands what creators may do without asking first.
-        </p>
-        <p class="mt-4 leading-relaxed text-muted">{creatorPermissionsVersion}.</p>
-        <div class="mt-9 flex flex-wrap gap-4">
-          <a href={url('/license')} class="btn btn-outline flex-1 sm:flex-none sm:min-w-[13rem]">
-            Plain-terms summary
-          </a>
-          <a href={url('/read')} class="btn btn-solid flex-1 sm:flex-none sm:min-w-[13rem]">Read free</a>
-        </div>
+  <div class="mx-auto max-w-[72rem] px-6">
+  <section aria-labelledby="page-heading" class="grid gap-6 pt-16 pb-16 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16">
+    <div>
+      <p class="label text-rust md:pt-4">
+        {site.license} 4.0
+      </p>
+      <h1 id="page-heading" class="mt-4 font-serif text-[clamp(2.5rem,5vw,3.5rem)] leading-[1.05] font-bold tracking-[-0.015em]">
+        Creator Permissions
+      </h1>
+    </div>
+    <div class="max-w-[42rem]">
+      <p class="mt-6 text-lg leading-relaxed text-muted md:mt-0">
+        <i>{site.title}</i>{" "}is free to share. Please also create around it.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-4">
+        <a href={url("/license/")} class="btn btn-outline flex-1 sm:flex-none sm:min-w-[13rem]">
+          Plain-terms summary
+        </a>
+        <a href={url("/read/")} class="btn btn-solid flex-1 sm:flex-none sm:min-w-[13rem]">Read free</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <nav
-      aria-labelledby="contents-heading"
-      class="mt-14 grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
-    >
-      <h2 id="contents-heading" class="font-serif text-[2.25rem] leading-tight font-bold">Contents</h2>
-      <ol class="max-w-[65ch] space-y-2 leading-relaxed">
-        {
-          creatorPermissionsPolicy.map((section) => (
-            <li>
-              <a href={`#${slugify(section.title)}`} class={linkClass}>
-                {section.title}
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-    </nav>
-
-    {
-      creatorPermissionsPolicy.map((section) => (
-        <section
-          id={slugify(section.title)}
-          aria-labelledby={`${slugify(section.title)}-heading`}
-          class="mt-12 grid scroll-mt-24 gap-6 border-t border-line pt-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
-        >
-          <h2 id={`${slugify(section.title)}-heading`} class="font-serif text-[1.75rem] leading-tight font-bold">
-            {section.title}
-          </h2>
-          <div class="max-w-[68ch] space-y-4 leading-relaxed text-muted">
-            {section.blocks.map((block) =>
-              block.type === 'bullet' ? (
-                <ul class="list-disc pl-5">
-                  <li>{block.text}</li>
-                </ul>
-              ) : (
-                <p>{block.text}</p>
-              ),
-            )}
-          </div>
-        </section>
-      ))
-    }
-
-    <section
-      aria-labelledby="back-heading"
-      class="mt-14 grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
-    >
-      <h2 id="back-heading" class="font-serif text-[2.25rem] leading-tight font-bold">Start with the short version</h2>
-      <div class="max-w-[65ch]">
-        <p class="leading-relaxed text-muted">
-          If you only need the practical answer — yes, no, or ask first — the plain-terms page is the faster route.
+  <section
+    aria-labelledby="you-may-heading"
+    class="grid gap-6 border-t border-line pt-12 pb-16 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
+  >
+    <h2 id="you-may-heading" class="font-serif text-[2.25rem] leading-tight font-bold">
+      You may:
+    </h2>
+    <div class="max-w-[65ch]">
+      <ul class="list-disc space-y-4 pl-6 leading-relaxed marker:text-rust">
+        <li>
+          Share the complete book unchanged, free of charge, with credit, under
+          CC BY-NC-ND 4.0.
+        </li>
+        <li>
+          Make fan art, memes, cosplay, edits, reviews, essays, podcasts,
+          videos, and short standalone fan scenes. Ordinary ad or platform
+          revenue is fine.
+        </li>
+        <li>
+          Quote small portions for discussion, review, or teaching — up to 750
+          words or five minutes at a time, and no more than 5,000 words total
+          beyond Chapter 1.
+        </li>
+        <li>Share or record Chapter 1 in full as the sample.</li>
+      </ul>
+      <div class="mt-10 space-y-5 leading-relaxed">
+        <p>
+          Keep excerpts occasional and non-serial: no consecutive passages,
+          chapter-by-chapter readings, or piecing the book back together. Fan
+          stories should stand alone, not become a sequel, prequel, retelling,
+          or serialized arc.
         </p>
-        <a href={url('/license')} class="btn btn-outline-rust mt-6">Back to Creative Commons for Creators</a>
+        <p>
+          Please credit Canek Acosta, link to the free edition where practical,
+          label fan work unofficial, and keep access free. Don’t sell copies or
+          merchandise, put the work behind a paywall, or imply endorsement.
+        </p>
+        <p>
+          Ask first for translation, a full audiobook or read-along, film/TV/stage/game
+          adaptation, a sequel or continuation, a commercial edition, or
+          anything larger than the small portions above.
+        </p>
+        <p>
+          And one request, not a rule: label major spoilers and let new readers
+          discover the Wonder themselves.
+        </p>
       </div>
-    </section>
+      <p class="mt-10 text-sm leading-relaxed text-muted">
+        The complete book is shared under{" "}
+        <a href={site.licenseUrl} rel="license noopener" class={linkClass}>
+          CC BY-NC-ND 4.0
+        </a>. For a short summary, see the{" "}
+        <a href={url("/license/")} class={linkClass}>license page</a>.
+      </p>
+    </div>
+  </section>
   </div>
 </Layout>
