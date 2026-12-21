@@ -18,7 +18,6 @@ export const nav = [
   { label: 'TLDR', href: '/' },
   { label: 'Read Free', href: '/read' },
   { label: 'Buy', href: '/buy' },
-  { label: 'Ledger', href: '/ledger' },
   { label: 'Create', href: '/license' },
   { label: 'About', href: '/about' },
   { label: 'Subscribe', href: '/#newsletter' },
