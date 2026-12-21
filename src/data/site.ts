@@ -17,9 +17,8 @@ export const coverAlt = `Cover of ${site.title}, a novel by ${site.author}: burg
 export const nav = [
   { label: 'TLDR', href: '/' },
   { label: 'Read Free', href: '/read' },
-  { label: 'Buy', href: '/buy' },
-  { label: 'Create', href: '/license' },
-  { label: 'About', href: '/about' },
+  { label: 'Buy a Copy', href: '/buy' },
+  { label: 'Share and Create', href: '/license' },
   { label: 'Subscribe', href: '/#newsletter' },
 ];
 
