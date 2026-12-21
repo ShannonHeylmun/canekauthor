@@ -19,9 +19,9 @@ export const nav = [
   { label: 'Read Free', href: '/read' },
   { label: 'Buy', href: '/buy' },
   { label: 'Ledger', href: '/ledger' },
-  { label: 'Creative Commons for Creators', href: '/license' },
+  { label: 'Create', href: '/license' },
   { label: 'About', href: '/about' },
-  { label: 'Newsletter', href: '/#newsletter' },
+  { label: 'Subscribe', href: '/#newsletter' },
 ];
 
 // Free edition files. Leave `href` empty until the asset exists: the button

@@ -60,17 +60,17 @@ const freedoms = [
   },
   {
     title: "Create",
-    text: "Make the fan work and small excerpts described in the creator permissions above.",
+    text: "Make the fan work and small excerpts described in the permissions above.",
   },
 ];
 
-const conditions = [{title:'Attribution',text:'Credit Canek Acosta, link to the free edition where practical, and label fan work unofficial.'},{title:'NonCommercial',text:'Keep access free; don’t sell copies or merchandise or use a paywall. Ordinary ad or platform revenue is fine.'},{title:'NoDerivatives',text:'Share the book itself unchanged. Adaptations beyond the creator permissions above need permission first.'},{title:'No added restrictions',text:'Don’t add legal terms or technological measures that restrict others from doing anything the license permits.'}];
+const conditions = [{title:'Attribution',text:'Credit Canek Acosta, link to the free edition where practical, and label fan work unofficial.'},{title:'NonCommercial',text:'Keep access free; don’t sell copies or merchandise or use a paywall. Ordinary ad or platform revenue is fine.'},{title:'NoDerivatives',text:'Share the book itself unchanged. Adaptations beyond the permissions above need permission first.'},{title:'No added restrictions',text:'Don’t add legal terms or technological measures that restrict others from doing anything the license permits.'}];
 
 const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hover:text-rust';
 ---
 
 <Layout
-  title={`Creative Commons for Creators — ${site.author}`}
+  title={`Create — ${site.author}`}
   description={`${site.title} is licensed ${site.license} 4.0, with additional creator permissions for fan work, excerpts, and the Chapter 1 sample.`}
 >
   <div class="mx-auto max-w-6xl px-6 lg:px-10">
@@ -84,7 +84,7 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
           id="page-heading"
           class="font-serif text-[clamp(2.5rem,5vw,3.5rem)] leading-[1.05] font-bold tracking-[-0.015em]"
         >
-          Creative Commons for Creators
+          Create
         </h1>
         <p class="mt-6 text-lg leading-relaxed text-muted">
           I wrote <i>{site.title}</i>{" "} to be read, not to sit behind a gate. Book 1 is free to share, and I want people
@@ -92,9 +92,7 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
           you can do without asking me, and what to ask about first.
         </p>
         <div class="mt-9 flex flex-wrap gap-4">
-          <a href={url('/creator-permissions')} class="btn btn-solid flex-1 sm:flex-none sm:min-w-[13rem]">
-            Creator permissions
-          </a>
+
           <a href={url('/read')} class="btn btn-outline flex-1 sm:flex-none sm:min-w-[13rem]">Read free</a>
         </div>
       </div>
@@ -126,9 +124,9 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
     >
       <div>
         <h2 id="permissions-heading" class="font-serif text-[2.25rem] leading-tight font-bold">
-          Additional Creator Permissions — the short version
+          Creator permissions — the short version
         </h2>
-        <a href={url('/creator-permissions')} class="btn btn-outline-rust mt-6">Read the creator permissions</a>
+
       </div>
       <div class="max-w-[65ch]">
         <p class="leading-relaxed text-muted">
@@ -143,7 +141,7 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
             ))
           }
         </ul>
-        <p class="mt-8 rounded-md border border-line bg-panel px-6 py-5 leading-relaxed">For the complete text, read the <a href={url('/creator-permissions/')} class={linkClass}>creator permissions</a>.</p>
+
       </div>
     </section>
 
@@ -177,10 +175,7 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
             </tbody>
           </table>
         </div>
-        <p class="mt-5 leading-relaxed text-muted">
-          For the complete text, read the{' '}
-          <a href={url('/creator-permissions')} class={linkClass}>creator permissions</a>.
-        </p>
+
       </div>
     </section>
 
@@ -236,7 +231,7 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
       <div class="max-w-[65ch]">
         <div class="space-y-4">
           <p class="rounded-md border border-line bg-panel px-6 py-5 leading-relaxed">
-            <i>{site.title}</i>{" "} by {site.author} — <a href={url('/read/')} class={linkClass}>free edition</a> — <a href={url('/creator-permissions/')} class={linkClass}>creator permissions</a>
+            <i>{site.title}</i>{" "} by {site.author} — <a href={url('/read/')} class={linkClass}>free edition</a>
           </p>
           <p class="rounded-md border border-line bg-panel px-6 py-5 leading-relaxed">
             Unofficial fan work based on <i>{site.title}</i>{" "} by {site.author}. Not endorsed by the author. Read Book 1 <a href={url('/read/')} class={linkClass}>free</a>.
@@ -245,7 +240,7 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
         <p class="mt-8 text-sm leading-relaxed text-muted">
           This page is a plain-language aid, not legal advice. The Creative Commons{' '}
           <a href={site.licenseUrl} rel="license noopener" class={linkClass}>legal code</a> governs the CC license, and
-          the <a href={url('/creator-permissions')} class={linkClass}>creator permissions</a> gives the
+          the permissions above give the
           additional permissions. Fair use and other exceptions still apply.
         </p>
       </div>
