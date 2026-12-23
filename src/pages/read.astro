@@ -39,7 +39,7 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
               downloads.map((d, i) => (
                 <li class="flex-1 sm:flex-none">
                   <PendingAction
-                    href={d.href}
+                    href={d.href} goatcounterClick={`download-${d.format.toLowerCase()}`}
                     download
                     tip={`${d.format} coming soon`}
                     variant={i === 0 ? 'solid' : 'outline'}
@@ -136,7 +136,7 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
                   {e.signedNote}
                 </p>
                 <div class="mt-auto pt-5">
-                  <PendingAction href={e.signedHref} tip="Coming soon" variant="outline" class="btn-sm w-full sm:w-auto sm:min-w-[9.5rem]">
+                  <PendingAction href={e.signedHref} goatcounterClick={`buy-signed-${e.format.toLowerCase()}`} tip="Coming soon" variant="outline" class="btn-sm w-full sm:w-auto sm:min-w-[9.5rem]">
                     Add to cart<span class="sr-only">: signed {e.format.toLowerCase()}</span>
                   </PendingAction>
                 </div>

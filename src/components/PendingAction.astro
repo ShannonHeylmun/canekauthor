@@ -9,17 +9,20 @@ interface Props {
   tip: string;
   variant?: 'solid' | 'outline' | 'outline-rust';
   download?: boolean;
+  goatcounterClick?: string;
   class?: string;
 }
 
-const { href, tip, variant = 'solid', download = false, class: extra = '' } = Astro.props;
+const { href, tip, variant = 'solid', download = false,
+  goatcounterClick, class: extra = '' } = Astro.props;
 const cls = `btn btn-${variant} ${extra}`;
 const tipId = `tip-${Math.random().toString(36).slice(2, 9)}`;
 ---
 
 {
   href ? (
-    <a href={url(href)} download={download || undefined} class={cls}>
+    <a href={url(href)} download={download || undefined}
+    data-goatcounter-click={goatcounterClick} class={cls}>
       <slot />
     </a>
   ) : (

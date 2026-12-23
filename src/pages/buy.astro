@@ -42,10 +42,10 @@ import { url } from '../lib/url';
                 {e.detail}
               </p>
               <div class="mt-auto flex flex-col gap-3 pt-8">
-                <PendingAction href={e.href} tip="Coming soon" variant="solid" class="w-full">
+                <PendingAction href={e.href} goatcounterClick={`buy-${e.format.toLowerCase()}`} tip="Coming soon" variant="solid" class="w-full">
                   Buy {e.format.toLowerCase()} · <span class="tabular ml-1">{e.price}</span>
                 </PendingAction>
-                <PendingAction href={e.signedHref} tip="Coming soon" variant="outline" class="w-full">
+                <PendingAction href={e.signedHref} goatcounterClick={`buy-signed-${e.format.toLowerCase()}`} tip="Coming soon" variant="outline" class="w-full">
                   Signed · <span class="tabular ml-1">{e.signedPrice}</span>
                 </PendingAction>
               </div>
