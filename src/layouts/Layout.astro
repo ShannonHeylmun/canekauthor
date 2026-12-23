@@ -30,6 +30,7 @@ const year = new Date().getFullYear();
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <script is:inline data-goatcounter="https://canekauthor.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </head>
   <body class="flex min-h-screen flex-col">
     <a
@@ -58,6 +59,7 @@ const year = new Date().getFullYear();
                     <li>
                       <a
                         href={href}
+                        data-goatcounter-click={item.label === 'Read Free' ? 'read-free' : item.label === 'Buy a Copy' ? 'buy' : undefined}
                         aria-current={current ? 'page' : undefined}
                         class:list={[
                           'inline-flex min-h-11 items-center px-1 py-2 leading-none whitespace-nowrap underline-offset-[6px] decoration-[1.5px] hover:underline',
