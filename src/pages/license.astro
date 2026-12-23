@@ -153,27 +153,21 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
         Plain terms: yes, no, and ask first
       </h2>
       <div class="min-w-0">
-        <div class="overflow-x-auto rounded-md border border-line">
-          <table class="w-full min-w-[42rem] border-collapse text-left text-[0.9375rem] leading-relaxed">
-            <thead class="bg-panel">
-              <tr>
-                <th scope="col" class="border-b border-line px-4 py-3 font-bold">Yes — go ahead</th>
-                <th scope="col" class="border-b border-line px-4 py-3 font-bold">No — not under these permissions</th>
-                <th scope="col" class="border-b border-line px-4 py-3 font-bold">Ask first</th>
-              </tr>
-            </thead>
-            <tbody>
-              {
-                plainTerms.map((row) => (
-                  <tr class="align-top">
-                    <td class="border-b border-line px-4 py-3">{row.yes}</td>
-                    <td class="border-b border-line px-4 py-3 text-muted">{row.no}</td>
-                    <td class="border-b border-line px-4 py-3 text-muted">{row.ask}</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
+        <div class="mt-8 space-y-8">
+          {[
+            { id: 'permissions-yes', heading: 'You may', rows: plainTerms.map((r) => r.yes) },
+            { id: 'permissions-ask', heading: 'Please ask first', rows: plainTerms.map((r) => r.ask) },
+            { id: 'permissions-reserved', heading: 'Reserved', rows: plainTerms.map((r) => r.no) },
+          ].map((section) => (
+            <section aria-labelledby={section.id}>
+              <h3 id={section.id} class="font-serif text-xl font-bold">{section.heading}</h3>
+              <ul class="mt-3 divide-y divide-line rounded-md border border-line bg-panel px-5">
+                {section.rows.map((r) => (
+                  <li class="py-4 leading-relaxed">{r}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
 
       </div>

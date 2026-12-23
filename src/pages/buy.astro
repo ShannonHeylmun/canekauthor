@@ -33,7 +33,7 @@ import { url } from '../lib/url';
       <ul class="grid gap-5 sm:grid-cols-2 lg:gap-8">
         {
           printEditions.map((e) => (
-            <li class="flex flex-col rounded-md border border-line bg-panel px-7 py-7">
+            <li id={e.format.toLowerCase()} class="flex flex-col rounded-md border border-line bg-panel px-7 py-7">
               <h3 class="label text-rust">{e.format}</h3>
               <p class="tabular mt-3 font-serif text-[2.5rem] leading-none font-bold">{e.price}</p>
               <p class="mt-4 leading-relaxed text-muted">
