@@ -156,8 +156,8 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
         <div class="mt-8 space-y-8">
           {[
             { id: 'permissions-yes', heading: 'You may', rows: plainTerms.map((r) => r.yes) },
-            { id: 'permissions-no', heading: 'No — not under these permissions', rows: plainTerms.map((r) => r.no) },
             { id: 'permissions-ask', heading: 'Please ask first', rows: plainTerms.map((r) => r.ask) },
+            { id: 'permissions-reserved', heading: 'Reserved', rows: plainTerms.map((r) => r.no) },
           ].map((section) => (
             <section aria-labelledby={section.id}>
               <h3 id={section.id} class="font-serif text-xl font-bold">{section.heading}</h3>
