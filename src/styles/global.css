@@ -139,6 +139,10 @@ body:has(#newsletter:target) header nav a[href$="#newsletter"] {
   outline-offset: 4px;
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-rust) 18%, transparent);
 }
+/* Kit sets the form background inline to the page color; override it so the box stands out. */
+#newsletter .formkit-form {
+  background-color: var(--color-panel) !important;
+}
 /* Kit injects its form into this page (not an iframe), so site CSS can reach the field.
    CSS cannot add an accessible name/label; that remains Kit-side. */
 #newsletter .formkit-form input[type="email"],
