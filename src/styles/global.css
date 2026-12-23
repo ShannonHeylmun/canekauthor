@@ -26,7 +26,7 @@
     scroll-padding-top: 12.5rem;
 
     @media (width >= 48rem) {
-      scroll-padding-top: 7rem;
+      scroll-padding-top: 7.5rem;
     }
   }
 
@@ -126,19 +126,7 @@
 }
 
 
-/* Accessibility fixes: anchor clearance, current Subscribe state, buy-card highlight, Kit field. */
-#newsletter,
-#paperback,
-#hardcover {
-  scroll-margin-top: 12.5rem;
-}
-@media (min-width: 768px) {
-  #newsletter,
-  #paperback,
-  #hardcover {
-    scroll-margin-top: 7rem;
-  }
-}
+/* Accessibility fixes: current Subscribe state, buy-card highlight, Kit field. */
 body:has(#newsletter:target) header nav a[href$="#newsletter"] {
   font-weight: 700;
   text-decoration: underline;

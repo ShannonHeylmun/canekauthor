@@ -155,12 +155,12 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
       <div class="min-w-0">
         <div class="mt-8 space-y-8">
           {[
-            { heading: 'You may', rows: plainTerms.map((r) => r.yes) },
-            { heading: 'Please ask first', rows: plainTerms.map((r) => r.ask) },
-            { heading: 'Reserved', rows: plainTerms.map((r) => r.no) },
+            { id: 'permissions-yes', heading: 'You may', rows: plainTerms.map((r) => r.yes) },
+            { id: 'permissions-no', heading: 'No — not under these permissions', rows: plainTerms.map((r) => r.no) },
+            { id: 'permissions-ask', heading: 'Please ask first', rows: plainTerms.map((r) => r.ask) },
           ].map((section) => (
-            <section aria-labelledby={`permissions-${section.heading.toLowerCase().replaceAll(' ', '-')}`}>
-              <h3 id={`permissions-${section.heading.toLowerCase().replaceAll(' ', '-')}`} class="font-serif text-xl font-bold">{section.heading}</h3>
+            <section aria-labelledby={section.id}>
+              <h3 id={section.id} class="font-serif text-xl font-bold">{section.heading}</h3>
               <ul class="mt-3 divide-y divide-line rounded-md border border-line bg-panel px-5">
                 {section.rows.map((r) => (
                   <li class="py-4 leading-relaxed">{r}</li>
