@@ -23,10 +23,10 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     /* Keep anchor targets and focused fields clear of the sticky header. */
-    scroll-padding-top: 10rem;
+    scroll-padding-top: 12.5rem;
 
     @media (width >= 48rem) {
-      scroll-padding-top: 6rem;
+      scroll-padding-top: 7rem;
     }
   }
 
@@ -123,4 +123,46 @@
     transition-duration: 0ms !important;
     animation-duration: 0ms !important;
   }
+}
+
+
+/* Accessibility fixes: anchor clearance, current Subscribe state, buy-card highlight, Kit field. */
+#newsletter,
+#paperback,
+#hardcover {
+  scroll-margin-top: 12.5rem;
+}
+@media (min-width: 768px) {
+  #newsletter,
+  #paperback,
+  #hardcover {
+    scroll-margin-top: 7rem;
+  }
+}
+body:has(#newsletter:target) header nav a[href$="#newsletter"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1.5px;
+}
+#paperback:target,
+#hardcover:target {
+  outline: 3px solid var(--color-rust);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-rust) 18%, transparent);
+}
+/* Kit injects its form into this page (not an iframe), so site CSS can reach the field.
+   CSS cannot add an accessible name/label; that remains Kit-side. */
+#newsletter .formkit-form input[type="email"],
+#newsletter .formkit-input,
+#newsletter input[name="email_address"] {
+  border: 2px solid #4b4238 !important;
+}
+#newsletter .formkit-form input[type="email"]:focus,
+#newsletter .formkit-input:focus,
+#newsletter input[name="email_address"]:focus {
+  border-color: var(--color-rust) !important;
+  outline: 3px solid var(--color-rust) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-rust) 22%, transparent) !important;
 }

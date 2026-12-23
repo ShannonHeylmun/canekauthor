@@ -66,15 +66,16 @@ const steps = [
       <ul class="grid gap-5 sm:grid-cols-3 lg:gap-8">
         {
           editions.map((e) => (
-            <li><a href={e.label === 'Free digital' ? url('/read') : url('/buy')} aria-label={e.label === 'Free digital' ? 'Read Free — ' + e.label + ' edition, ' + e.price : 'Buy a Copy — ' + e.label + ' edition, ' + e.price} class="block h-full rounded-md border border-line bg-panel px-7 py-7 transition hover:border-rust hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust">
+            <li><a href={e.label === 'Free digital' ? url('/read') : url('/buy/#' + e.label.toLowerCase())} aria-label={e.label === 'Free digital' ? 'Read Free — ' + e.label + ' edition, ' + e.price : 'Buy a Copy — ' + e.label + ' edition, ' + e.price} class="block h-full rounded-md border border-line bg-panel px-7 py-7 transition hover:border-rust hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust">
               <p class="label text-rust">{e.label}</p>
               <p class="tabular mt-3 font-serif text-[2.5rem] leading-none font-bold">{e.price}</p>
               <p class="mt-4 leading-relaxed text-muted">
                 {e.lines[0]}
                 <br />
                 {e.lines[1]}
-              </p>
-            </a></li>
+                  </p>
+                  <p class="mt-5 font-medium text-rust">{e.label === 'Free digital' ? 'Read free' : 'See this edition'} <span aria-hidden="true">→</span></p>
+                </a></li>
           ))
         }
       </ul>
