@@ -44,7 +44,7 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 
 ## Deploying
 
-The site deploys to GitHub Pages at https://shannonheylmun.github.io/canekauthor/ through `.github/workflows/deploy.yml`, on every push to `main` (or manually from the Actions tab).
+The site deploys to GitHub Pages at https://ackivo.github.io/canekauthor/ through `.github/workflows/deploy.yml`, on every push to `main` (or manually from the Actions tab).
 
 One-time setup:
 
